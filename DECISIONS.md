@@ -2,6 +2,11 @@
 
 This document tracks important architectural, design, and business logic decisions made during the development of the FlowFit client application.
 
+## 2026-12-04: Subscription Price Means the Whole Package
+- **Decision:** Kept subscription sessions at «Ціна: 0 грн» and labelled the subscription price field «Ціна за весь абонемент (₴)»; reports split that price across the subscription's sessions on the API side.
+- **Rationale:** The owner asked whether to enter 1600 or 400 for a 4-session subscription. The wizard already says «Ціна абонементу», but the edit modal only said «Ціна (₴)», which invited per-session prices.
+- **Implementation:** `subscription-modal.component.html`; API `ReportsService.getSessionIncome`.
+
 ## 2026-11-27: Direct 1-Click Session Editing via Self-Persisting `SessionModalComponent`
 - **Decision:** Bypassed the intermediate `SessionDetailComponent` on session card clicks in Scheduler (Day/Week/Month), Client Profile, and Subscription Detail Calendar, opening `SessionModalComponent` directly with `persistOnSubmit = true`.
 - **Rationale:** Trainers frequently adjust group participant counts (`anonymousParticipantsCount`) immediately after creating a session. Navigating to `SessionDetailComponent` and tapping "Add" opened `ParticipantModalComponent` (which lacked the `− N +` stepper), requiring a second tap into `SessionModalComponent`. Consolidating status, subscription deduct/unlink/create, and delete controls inside `SessionModalComponent` with in-modal API persistence delivers 1-tap editing from all 3 entry points and keeps form state intact if the backend returns a `409 Conflict`.

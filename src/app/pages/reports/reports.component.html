@@ -11,45 +11,58 @@
 
 <ion-content color="light">
   <div class="reports-container">
-    <ion-card class="date-card">
+    <ion-card class="filters-card">
       <ion-card-content>
-        <div class="filters-row">
-          <ion-item lines="none" class="date-item">
-            <ion-label position="stacked">Початок</ion-label>
-            <input type="date" [(ngModel)]="startDate" (change)="onDateChange()" class="native-date-input" />
-          </ion-item>
-          <ion-item lines="none" class="date-item">
-            <ion-label position="stacked">Кінець</ion-label>
-            <input type="date" [(ngModel)]="endDate" (change)="onDateChange()" class="native-date-input" />
-          </ion-item>
+        <div class="filters-grid">
+          <label class="field">
+            <span class="field-label">Початок</span>
+            <input type="date" [(ngModel)]="startDate" [max]="endDate" (change)="onDateChange()" class="field-control native-date-input" />
+          </label>
+          <label class="field">
+            <span class="field-label">Кінець</span>
+            <input type="date" [(ngModel)]="endDate" [min]="startDate" (change)="onDateChange()" class="field-control native-date-input" />
+          </label>
+          <div class="field">
+            <span class="field-label">Локація</span>
+            <ion-select
+              class="field-control"
+              aria-label="Локація"
+              [(ngModel)]="selectedLocationId"
+              (ionChange)="onLocationChange()"
+              interface="popover">
+              <ion-select-option [value]="null">Всі локації</ion-select-option>
+              @for (loc of locations; track loc.id) {
+                <ion-select-option [value]="loc.id">{{ loc.name }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
+          <div class="field">
+            <span class="field-label">Напрям</span>
+            <ion-select
+              class="field-control"
+              aria-label="Напрям тренувань"
+              [(ngModel)]="selectedWorkoutTypes"
+              (ionChange)="onWorkoutTypeChange()"
+              [multiple]="true"
+              [selectedText]="workoutTypesLabel"
+              placeholder="Всі напрями"
+              interface="popover">
+              @for (type of WORKOUT_TYPE_OPTIONS; track type) {
+                <ion-select-option [value]="type">{{ type }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
         </div>
-        <ion-item lines="none" class="location-item">
-          <ion-label position="stacked">Локація</ion-label>
-          <ion-select [(ngModel)]="selectedLocationId" (ionChange)="onLocationChange()" interface="popover">
-            <ion-select-option [value]="null">Всі локації</ion-select-option>
-            @for (loc of locations; track loc.id) {
-              <ion-select-option [value]="loc.id">{{ loc.name }}</ion-select-option>
-            }
-          </ion-select>
-        </ion-item>
-        <ion-item lines="none" class="location-item" style="margin-top: 10px;">
-          <ion-label position="stacked">Напрям тренувань</ion-label>
-          <ion-select [(ngModel)]="selectedWorkoutTypes" (ionChange)="onWorkoutTypeChange()" [multiple]="true" placeholder="Всі напрями" interface="popover">
-            @for (type of WORKOUT_TYPE_OPTIONS; track type) {
-              <ion-select-option [value]="type">{{ type }}</ion-select-option>
-            }
-          </ion-select>
-        </ion-item>
       </ion-card-content>
     </ion-card>
 
-    @if (isLoading) {
+    @if (isLoading && !summary) {
       <div class="loading-container">
         <ion-spinner name="crescent"></ion-spinner>
       </div>
     } @else if (summary) {
-      
-      <ion-segment [(ngModel)]="reportType" mode="ios" class="ion-margin-bottom">
+      <div class="summary" [class.is-refreshing]="isLoading">
+      <ion-segment [(ngModel)]="reportType" mode="ios">
         <ion-segment-button value="all">
           <ion-label>Всі</ion-label>
         </ion-segment-button>
@@ -91,8 +104,6 @@
         </ion-card>
       </div>
 
-
-
       <!-- Breakdown Pie Chart -->
       @if (summary.totalIncome > 0 && reportType === 'all') {
         <ion-card class="chart-card">
@@ -119,6 +130,7 @@
           </ion-card-content>
         </ion-card>
       }
+      </div>
     }
   </div>
 </ion-content>

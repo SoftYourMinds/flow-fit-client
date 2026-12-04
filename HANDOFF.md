@@ -2,6 +2,22 @@
 
 ## Last Session Summary
 
+**Date:** 2026-12-04
+**Session focus:** v0.5.1 — Reports UI and subscription price label (owner's Telegram report, 2026-11-30)
+
+### ✅ Accomplished
+- Compact Reports filters (2×2 grid), dimmed refresh instead of a spinner, tighter income/stat cards; checked at 390×844 in light and dark themes.
+- Subscription edit modal price label now says it is the whole-package price.
+- Bumped Client to `0.5.1` and verified the production build.
+
+### ⚠️ Pending / Known Issues
+- `reports.component.spec.ts` fails with a NullInjector error (no HttpClient provider); it failed before this change too.
+
+### 🚀 Immediate Next Steps
+1. After deploying API v0.5.1, check that the Reports income matches expectations on the owner's account.
+
+## Previous Session Summary
+
 **Date:** 2026-11-27
 **Session focus:** v0.5.0 — Client Archive/Delete, 1-Click Session Editing, Recurring Group Sessions, Profile Scheduling & Location Default Prices
 

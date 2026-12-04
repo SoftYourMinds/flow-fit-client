@@ -125,6 +125,10 @@ export class ReportsComponent implements OnInit, ViewWillEnter {
   }
 
   onDateChange() {
+    // iOS date pickers ignore min/max, so keep the range ordered here.
+    if (this.startDate && this.endDate && this.startDate > this.endDate) {
+      [this.startDate, this.endDate] = [this.endDate, this.startDate];
+    }
     this.loadData();
   }
 
@@ -134,6 +138,14 @@ export class ReportsComponent implements OnInit, ViewWillEnter {
 
   onWorkoutTypeChange() {
     this.loadData();
+  }
+
+  /** Text shown in the closed "Напрям" select: one type by name, several as a count. */
+  get workoutTypesLabel(): string | undefined {
+    const count = this.selectedWorkoutTypes?.length ?? 0;
+    if (count === 0) return undefined;
+    if (count === 1) return this.selectedWorkoutTypes[0];
+    return `Обрано: ${count}`;
   }
 
   get displayedIncome(): number {

@@ -1,7 +1,8 @@
 # FlowFit Memory
 
 ## Current State
-- Client version bumped to `0.5.0`.
+- Client version bumped to `0.5.1`.
+- Reports page uses a compact 2×2 filter grid (dates, location, multi-select direction showing «Обрано: N») and keeps old numbers dimmed while refetching.
 - Clients page supports Telegram-style swipe-to-archive / swipe-to-delete and an Archive folder with restore; Client Profile has a top-right `...` action menu (share, edit, archive/restore, delete), direct workout scheduling, and interactive subscription calendar editing/deletion.
 - Clicking any workout card in Scheduler (Day, Week, Month) or Client Profile opens the enhanced `SessionModalComponent` directly in 1 tap (with participants stepper, status, subscription deduct/unlink/create, and delete).
 - `CreateWizardModalComponent` supports repeating group/individual sessions without a subscription, quick subscription creation inside Individual flow, optional schedule generation on Subscription creation, and automatic price pre-fill from Location default prices.
@@ -15,6 +16,9 @@
 - `environment.ts` configured for local development (`http://localhost:4000`).
 
 ## Recent Changes
+- Released `v0.5.1`:
+  - **Reports filters (`ReportsComponent`):** replaced stacked ion-items with a `filters-card` 2×2 grid of native date inputs and popover ion-selects; added `workoutTypesLabel`, swap of start/end dates when reversed, and `.summary.is-refreshing` instead of a full-page spinner on refetch.
+  - **Subscription price label (`SubscriptionModalComponent`):** «Ціна (₴)» → «Ціна за весь абонемент (₴)», matching the wizard («Ціна абонементу»). Subscription sessions intentionally show «Ціна: 0 грн»; the money is on the subscription.
 - Released `v0.5.0`:
   - **Clients Archive/Soft-Delete & Profile Menu:** Added `<ion-item-sliding>` (Archive / Restore / Delete) and Telegram-style Archive folder in `ClientsComponent`; replaced top-right Share icon in `DetailsComponent` with an `ellipsis-horizontal` ActionSheet menu (Copy Link, Edit, Archive/Restore, Delete).
   - **1-Click Session Editing (`SessionModalComponent`, `SchedulerComponent`, `DetailsComponent`):** Tapping a session card in Day/Week/Month view or Client Profile now opens `SessionModalComponent` directly (`persistOnSubmit: true`) with status selector, subscription deduct/unlink/create controls, delete button, and inline conflict error handling without losing edits.
